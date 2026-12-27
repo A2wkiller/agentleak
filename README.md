@@ -86,6 +86,13 @@ The plugin tells you when a secret lands in the log of the session you are in, r
 /plugin install agentleak --marketplace Mayanknishad9/agentleak
 ```
 
+Or from your terminal:
+
+```sh
+claude plugin marketplace add Mayanknishad9/agentleak
+claude plugin install agentleak@agentleak
+```
+
 On Claude Code before 2.1.275, run `/plugin marketplace add Mayanknishad9/agentleak` and then `/plugin install agentleak@agentleak`. Start a new session afterwards.
 
 ```text
