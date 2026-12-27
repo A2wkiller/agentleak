@@ -10,7 +10,10 @@
 [![License](https://img.shields.io/github/license/Mayanknishad9/agentleak)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational)
 
-<img src="docs/dashboard.png" alt="The agentleak dashboard listing seven leaked secrets by severity, with masked values, the agent that saved each one and when" width="880">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/dashboard.png">
+  <img src="docs/demo.gif" alt="The agentleak dashboard lists six leaked secrets. Opening a GitHub token shows the three log files that hold it, and one button redacts all three copies." width="880">
+</picture>
 
 <sub>Demo data. Every value shown is fake.</sub>
 
