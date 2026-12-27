@@ -159,6 +159,8 @@ The agents' own login files (`auth.json`, `.credentials.json`, `oauth_creds.json
 
 Adding an agent or a secret type is one YAML file and no Go code; `go test` runs each rule's own examples. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/Mayanknishad9/agentleak/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+If agentleak helped you, a star on the repository helps other people find it.
+
 ## License
 
 [Apache-2.0](LICENSE)
