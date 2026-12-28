@@ -146,10 +146,21 @@ func boundaryFindings(a, b []byte, ordinaryA, ordinaryB []Finding) []Finding {
 
 // Scan checks every file and groups the findings by secret.
 func Scan(files []File) (leaks []*Leak, scanned int, size int64) {
+	leaks, scanned, size, _ = ScanWithErrors(files)
+	return leaks, scanned, size
+}
+
+// ScanWithErrors checks every file, groups findings by secret, and returns any
+// files that could not be read. Files deleted between listing and reading are
+// ignored.
+func ScanWithErrors(files []File) (leaks []*Leak, scanned int, size int64, readErrs []ReadError) {
 	byKey := map[string]*Leak{}
 	for _, file := range files {
 		info, err := os.Stat(file.Path)
 		if err != nil {
+			if !errors.Is(err, os.ErrNotExist) {
+				readErrs = append(readErrs, ReadError{Path: file.Path, Err: err})
+			}
 			continue
 		}
 		err = ScanFile(file.Path, func(f Finding) {
@@ -166,10 +177,14 @@ func Scan(files []File) (leaks []*Leak, scanned int, size int64) {
 				l.LastSeen = info.ModTime()
 			}
 		})
-		if err == nil {
-			scanned++
-			size += file.Size
+		if err != nil {
+			if !errors.Is(err, os.ErrNotExist) {
+				readErrs = append(readErrs, ReadError{Path: file.Path, Err: err})
+			}
+			continue
 		}
+		scanned++
+		size += file.Size
 	}
 	for _, l := range byKey {
 		leaks = append(leaks, l)
@@ -180,7 +195,7 @@ func Scan(files []File) (leaks []*Leak, scanned int, size int64) {
 		}
 		return leaks[i].LastSeen.After(leaks[j].LastSeen)
 	})
-	return leaks, scanned, size
+	return leaks, scanned, size, readErrs
 }
 
 func addOnce(xs []string, x string) []string {
